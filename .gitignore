@@ -34,6 +34,7 @@ node_modules/
 # Artefatos locais; releases selecionadas podem ser adicionadas explicitamente
 *.apk
 *.aab
+releases/*.zip
 *.bin
 *.elf
 *.map
