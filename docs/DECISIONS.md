@@ -27,3 +27,7 @@ Registro inicial em 02/12/2026. O código e `PROGRESS.md` determinam o estado de
 | ADR-021 | Simulações puras independentes de efeitos Android | Cenários exercitam estado e HMAC sem alterar rádio/bateria/SMS; não equivalem a teste de hardware nem injeção de falhas no sistema. |
 
 SMS e painel usam canais independentes: indisponibilidade do backend não deve interromper o comando local e SMS. Toda falha de permissão ou sistema deve produzir resultado incompleto/falha, sem sucesso fictício. Simulação deve permanecer isolada de efeitos reais; testes explícitos de alarme/SMS são ações separadas consentidas.
+
+## Correção solicitada pelo proprietário — SMS simples
+
+Decisão explícita: contatos cadastrados enviam somente STATUS, LOCALIZAR, BLOQUEAR, ESCANDALO, SILENCIO, ROUBADO ou SOS. Sem script, chave ou contador no uso comum, inclusive contatos existentes. Permissões individuais e limites permanecem. Maiúsculas/minúsculas, acentos e espaços externos são normalizados; números brasileiros são comparados integralmente com DDD. VINGANCA e PARAR não são aceitos em SMS simples. S1 assinado permanece como opção avançada. O proprietário priorizou usabilidade emergencial: SMS simples confia no número e perde autenticação criptográfica e proteção contra replay do protocolo S1; falsificação de remetente, SIM swap e comandos atrasados são limitações reais. Esta decisão substitui as instruções anteriores que exigiam assinatura para todos os SMS. Nenhum envio real de teste foi feito pelo agente.

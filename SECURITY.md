@@ -15,3 +15,7 @@ VINGANCA só pode ser solicitado pelo proprietário com autenticação reforçad
 Respeitar as permissões/indicadores Android. Não implementar captura clandestina, ocultação do app, evasão de force-stop, desbloqueio do bootloader, contorno de FRP ou desativação de SELinux/Verified Boot/Play Protect. Não utilizar acessibilidade como atalho para superar restrições de sistema.
 
 Suspeita de falha: interrompa exposição pública do backend, preserve registro mínimo sem segredos e revise `docs/THREAT_MODEL.md`. Ainda não existe canal público dedicado a vulnerabilidades; comunicar ao mantenedor de forma privada, sem divulgar credenciais em relatório aberto.
+
+## Correção solicitada pelo proprietário — SMS simples
+
+Decisão explícita: contatos cadastrados enviam somente STATUS, LOCALIZAR, BLOQUEAR, ESCANDALO, SILENCIO, ROUBADO ou SOS. Sem script, chave ou contador no uso comum, inclusive contatos existentes. Permissões individuais e limites permanecem. Maiúsculas/minúsculas, acentos e espaços externos são normalizados; números brasileiros são comparados integralmente com DDD. VINGANCA e PARAR não são aceitos em SMS simples. S1 assinado permanece como opção avançada. O proprietário priorizou usabilidade emergencial: SMS simples confia no número e perde autenticação criptográfica e proteção contra replay do protocolo S1; falsificação de remetente, SIM swap e comandos atrasados são limitações reais. Esta decisão substitui as instruções anteriores que exigiam assinatura para todos os SMS. Nenhum envio real de teste foi feito pelo agente.

@@ -64,3 +64,5 @@ Estados de relatório permitidos: testado, aprovado, reprovado, não testado, bl
 Argumento Gradle -P dividido pelo PowerShell; lint incompatível com diretório android-37.0 (resolvido por projeção API36, preservando Unity e mantendo lint); escape de local.properties; hardware opcional no manifesto. Backup e transferência de dados foram excluídos explicitamente.
 
 Revisão de integração corrigiu replay READY, ordenação bond/CCCD/GATT, timeout, callbacks antigos, DISARM, rede bloqueando heartbeat, ACK tardio, recibo antes da execução, deduplicação de eventos e efeitos não repetidos após interrupção. TTL considera relógio do servidor e margem de rede. Essas correções foram compiladas/testadas no escopo JVM/HTTP; BLE e Android reais continuam pendentes.
+
+Atualização SMS simples: 30 testes Android passaram, incluindo 3 novos testes de sintaxe/normalização, rejeição de comandos críticos/texto adicional e comparação integral de número/DDD. Lint sem erros; APK pessoal atualizado no aparelho sem limpar dados. Comando SMS real ainda não ensaiado.

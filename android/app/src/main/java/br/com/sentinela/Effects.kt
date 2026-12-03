@@ -64,7 +64,7 @@ class Effects(private val context: Context) {
         val where = if(loc == null) "Localização indisponível" else "Última leitura (${java.util.Date(loc.getLong("timestamp")*1000)}, precisão ${loc.optDouble("accuracy")}m): https://maps.google.com/?q=${loc.getDouble("latitude")},${loc.getDouble("longitude")}"
         return "SENTINELA ${repo.dao.state()?.state ?: "DESARMADO"}; bateria $battery%. $where"
     }
-    private fun emergencyText() = "ALERTA SENTINELA: possível furto/afastamento; posso estar impossibilitado de pedir ajuda. ${statusText()}. Ocorrência: ${java.util.Date()}. Comandos: ESCANDALO, LOCALIZAR, BLOQUEAR, SILENCIO, STATUS. Use S1 e a chave previamente cadastrada. Em suspeita de violência: Polícia 190 / SAMU 192. Não confronte suspeitos."
+    private fun emergencyText() = "ALERTA SENTINELA: possível furto/afastamento; posso estar impossibilitado de pedir ajuda. ${statusText()}. Ocorrência: ${java.util.Date()}. Comandos: ESCANDALO, LOCALIZAR, BLOQUEAR, SILENCIO, STATUS. Envie apenas o nome do comando a partir do número cadastrado. Em suspeita de violência: Polícia 190 / SAMU 192. Não confronte suspeitos."
     @Synchronized fun sendSms(number: String, text: String) {
         val requested = repo.vault.config("sim", "-1").toInt()
         val manager = context.getSystemService(SmsManager::class.java).let { if (requested >= 0) it.createForSubscriptionId(requested) else it }

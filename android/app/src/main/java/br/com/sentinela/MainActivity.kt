@@ -132,7 +132,7 @@ class MainActivity: FragmentActivity() {
     }
     @Composable private fun contacts() {
         var number by remember { mutableStateOf("") };var key by remember {mutableStateOf("")};var commands by remember {mutableStateOf("STATUS,LOCALIZAR,BLOQUEAR,ESCANDALO,SILENCIO,SOS,ROUBADO")}
-        Text("Cadastre número internacional +55…; entregue a chave ao contato por canal seguro. A chave nunca segue no alerta SOS.")
+        Text("Cadastre o número +55… e os comandos permitidos. O contato envia apenas STATUS, LOCALIZAR, BLOQUEAR, ESCANDALO ou SILENCIO. A autorização usa o número: falsificação de remetente e troca de SIM são riscos. Chave abaixo é opcional para SMS assinado avançado.")
         OutlinedTextField(number,{number=it},label={Text("Número E.164")})
         OutlinedTextField(key,{key=it},label={Text("Chave HMAC 64 hex")},visualTransformation=PasswordVisualTransformation())
         TextButton(onClick={key=WireAuth.randomHex()+WireAuth.randomHex()}) {Text("Gerar chave aleatória")}
@@ -140,7 +140,7 @@ class MainActivity: FragmentActivity() {
         var reveal by remember {mutableStateOf(false)}
         TextButton(onClick={authenticate {reveal=!reveal}}) {Text("Mostrar/ocultar chave para cadastro")};if(reveal) Text(key)
         OutlinedTextField(commands,{commands=it},label={Text("Comandos permitidos, separados por vírgulas")})
-        Button(onClick={authenticate { val n=number;val k=key;val cs=commands;Engine.worker.execute {try {
+        Button(onClick={authenticate { val n=number;val k=key.ifBlank {WireAuth.randomHex()+WireAuth.randomHex()};val cs=commands;Engine.worker.execute {try {
             require(n.matches(Regex("\\+[1-9][0-9]{7,14}")));WireAuth.hex(k)
             val allowed=cs.split(',').map {Command.valueOf(it.trim())};require(allowed.all {it in setOf(Command.STATUS,Command.LOCALIZAR,Command.BLOQUEAR,Command.ESCANDALO,Command.SILENCIO,Command.SOS,Command.ROUBADO,Command.PARAR)})
             val r=Repository.get(this);val old=JSONArray(r.vault.config("contacts","[]"));require(old.length()<10)

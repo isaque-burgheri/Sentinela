@@ -14,3 +14,7 @@
 - Não disparar SMS, alarme prolongado ou mudanças no smartphone durante testes automatizados de desenvolvimento. Ensaios reais dependem de autorização/contato e contexto seguros.
 - Usar `rg` para busca. Não desfazer alterações não relacionadas. Git com commits organizados após verificações.
 - `/graphify`: ler `~/.Codex/skills/graphify/SKILL.md` antes de qualquer outra ação ao receber esse comando.
+
+## Correção solicitada pelo proprietário — SMS simples
+
+Decisão explícita: contatos cadastrados enviam somente STATUS, LOCALIZAR, BLOQUEAR, ESCANDALO, SILENCIO, ROUBADO ou SOS. Sem script, chave ou contador no uso comum, inclusive contatos existentes. Permissões individuais e limites permanecem. Maiúsculas/minúsculas, acentos e espaços externos são normalizados; números brasileiros são comparados integralmente com DDD. VINGANCA e PARAR não são aceitos em SMS simples. S1 assinado permanece como opção avançada. O proprietário priorizou usabilidade emergencial: SMS simples confia no número e perde autenticação criptográfica e proteção contra replay do protocolo S1; falsificação de remetente, SIM swap e comandos atrasados são limitações reais. Esta decisão substitui as instruções anteriores que exigiam assinatura para todos os SMS. Nenhum envio real de teste foi feito pelo agente.

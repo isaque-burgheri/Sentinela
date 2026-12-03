@@ -39,3 +39,7 @@ Revisão de código em 02/12/2026. **Implementado em software não significa val
 - JSON contém dados pessoais; exportá-lo remove a proteção do armazenamento interno. Proteger o destino e revisar antes de compartilhar.
 - [Mapa incorporado OSM](https://wiki.openstreetmap.org/wiki/Export) depende de serviço externo e revela a leitura selecionada quando carregado; não oferece rastreamento adicional.
 - A configuração de assinatura usa DPAPI local; faça backup privado da chave e senha antes de depender da continuidade das atualizações.
+
+## Correção solicitada pelo proprietário — SMS simples
+
+Decisão explícita: contatos cadastrados enviam somente STATUS, LOCALIZAR, BLOQUEAR, ESCANDALO, SILENCIO, ROUBADO ou SOS. Sem script, chave ou contador no uso comum, inclusive contatos existentes. Permissões individuais e limites permanecem. Maiúsculas/minúsculas, acentos e espaços externos são normalizados; números brasileiros são comparados integralmente com DDD. VINGANCA e PARAR não são aceitos em SMS simples. S1 assinado permanece como opção avançada. O proprietário priorizou usabilidade emergencial: SMS simples confia no número e perde autenticação criptográfica e proteção contra replay do protocolo S1; falsificação de remetente, SIM swap e comandos atrasados são limitações reais. Esta decisão substitui as instruções anteriores que exigiam assinatura para todos os SMS. Nenhum envio real de teste foi feito pelo agente.

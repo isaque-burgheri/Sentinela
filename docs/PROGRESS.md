@@ -77,3 +77,9 @@ Instalação repetida a pedido do proprietário: APK pessoal instalado via ADB c
 
 Configuração inicial via ADB: localização aproximada/precisa concedidas e verificadas; Bluetooth scan/connect e notificações já estavam autorizados, preservados. Diário reversível em .local/adb-permissions.json (não versionado). SMS, câmera e localização em segundo plano ainda não autorizados. Bloqueio/áudio/SMS/BLE físicos ainda não ensaiados.
 
+
+## Correção solicitada pelo proprietário — SMS simples
+
+Decisão explícita: contatos cadastrados enviam somente STATUS, LOCALIZAR, BLOQUEAR, ESCANDALO, SILENCIO, ROUBADO ou SOS. Sem script, chave ou contador no uso comum, inclusive contatos existentes. Permissões individuais e limites permanecem. Maiúsculas/minúsculas, acentos e espaços externos são normalizados; números brasileiros são comparados integralmente com DDD. VINGANCA e PARAR não são aceitos em SMS simples. S1 assinado permanece como opção avançada. O proprietário priorizou usabilidade emergencial: SMS simples confia no número e perde autenticação criptográfica e proteção contra replay do protocolo S1; falsificação de remetente, SIM swap e comandos atrasados são limitações reais. Esta decisão substitui as instruções anteriores que exigiam assinatura para todos os SMS. Nenhum envio real de teste foi feito pelo agente.
+
+SMS simples: build debug/release e lint aprovados, 30 testes Android aprovados (3 novos casos de comandos, rejeições e número completo). APK pessoal atualizado no POCO com adb install -r: Success, sem limpar dados; aplicativo reaberto. Recebimento/resposta ao SMS real da esposa ainda pendente; nenhum SMS enviado pelo agente. Localização em segundo plano também concedida e verificada no diário .local/adb-permissions-phone.json; SMS e câmera já estavam autorizados.
