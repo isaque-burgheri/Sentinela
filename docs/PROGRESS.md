@@ -71,3 +71,6 @@ Próxima etapa depende de conectar/autorizar POCO, disponibilizar ESP32/montagem
 ## Conexão física — 02/12/2026
 ADB autorizado confirmou modelo 2511FPC34G, Android16/API36, HyperOS OS3.0, Verified Boot green, bootloader bloqueado e SELinux Enforcing. Instalação do APK pessoal recusada: INSTALL_FAILED_USER_RESTRICTED (Install canceled by user). App não instalado; nenhuma permissão concedida ou função antifurto acionada. Necessário proprietário permitir instalação USB/confirmar aviso no telefone. Corrigida inicialização dos caminhos padrão do script Android.ps1 no Windows PowerShell5.1.
 
+
+Instalação repetida a pedido do proprietário: APK pessoal instalado via ADB com Success. Aplicativo aberto para configuração manual; funções de bloqueio, SMS, sirene e BLE ainda não validadas.
+
