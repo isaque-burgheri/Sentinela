@@ -1,9 +1,9 @@
 {
   "version": "0.1.0-experimental",
   "date": "2026-12-02",
-  "source_reference": "87a04373cc5f12b65aec686d0a543bb94dde11fa",
+  "source_reference": "9cec222fe407dbcf0e4ca654e9ef2916fb040287",
   "android_tests": {
-    "tests": 27,
+    "tests": 30,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -18,13 +18,13 @@
   "artifacts": [
     {
       "path": "releases/sentinela-0.1.0-debug.apk",
-      "bytes": 27841524,
-      "sha256": "a8eb06769d42ce355443341ecf55f918cddabb255f698ee77dc062679eb9c577"
+      "bytes": 27843776,
+      "sha256": "ca7e2029d11ad48da25a7a99a71fe59c6acbe17871855dc4350e38234efc8f3e"
     },
     {
       "path": "releases/sentinela-0.1.0-personal.apk",
       "bytes": 21839932,
-      "sha256": "d473793a0e9553a505a9a47d735fc5caaa305a72cd0db7b28f789fee789b9b9a"
+      "sha256": "6601f9d6c432e2737a697bb4c086632199f2326d3a9e91f39e448b6707e24fa3"
     },
     {
       "path": "firmware/dist/firmware.bin",
