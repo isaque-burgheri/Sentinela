@@ -1,0 +1,49 @@
+{
+  "version": "0.1.0-experimental",
+  "date": "2026-12-02",
+  "source_reference": "87a04373cc5f12b65aec686d0a543bb94dde11fa",
+  "android_tests": {
+    "tests": 27,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "backend_tests": {
+    "passed": 23,
+    "command": "python -m unittest discover -s tests -p backend_test.py",
+    "exit_code": 0
+  },
+  "physical_tests": "NOT_PERFORMED",
+  "public_deployment": "NOT_CONFIGURED",
+  "artifacts": [
+    {
+      "path": "releases/sentinela-0.1.0-debug.apk",
+      "bytes": 27841524,
+      "sha256": "a8eb06769d42ce355443341ecf55f918cddabb255f698ee77dc062679eb9c577"
+    },
+    {
+      "path": "releases/sentinela-0.1.0-personal.apk",
+      "bytes": 21839932,
+      "sha256": "d473793a0e9553a505a9a47d735fc5caaa305a72cd0db7b28f789fee789b9b9a"
+    },
+    {
+      "path": "firmware/dist/firmware.bin",
+      "bytes": 524576,
+      "sha256": "660f44d40f199b11bb149c45eba1ba932f9085824e8f0fff6c9a195d03738a91"
+    },
+    {
+      "path": "firmware/dist/bootloader.bin",
+      "bytes": 13248,
+      "sha256": "30d47ab1f344cfa69f6b2f718ffa72fc7baea6db047eaabefea162db29e6821c"
+    },
+    {
+      "path": "firmware/dist/partitions.bin",
+      "bytes": 3072,
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+    }
+  ],
+  "android_lint": {
+    "errors": 0,
+    "warnings": 21
+  }
+}
