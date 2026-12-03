@@ -21,9 +21,11 @@ param(
         'android.permission.BLUETOOTH_CONNECT',
         'android.permission.POST_NOTIFICATIONS'
     ),
-    [string]$Journal = (Join-Path $PSScriptRoot '..\.local\adb-permissions.json'),
-    [string]$OutputDirectory = (Join-Path $PSScriptRoot '..\.local\diagnostics')
+    [string]$Journal = '',
+    [string]$OutputDirectory = ''
 )
+if (-not $Journal) { $Journal = Join-Path $PSScriptRoot '..\.local\adb-permissions.json' }
+if (-not $OutputDirectory) { $OutputDirectory = Join-Path $PSScriptRoot '..\.local\diagnostics' }
 . (Join-Path $PSScriptRoot 'Adb.Common.ps1')
 Test-SentinelaPackage $Package
 $script:AdbExecutable = Resolve-SentinelaAdb $AdbPath

@@ -67,3 +67,7 @@ Revisão de integração corrigiu replay READY, espera por bond/CCCD, fila GATT/
 Pendências de software explícitas: CDM, todos os painéis/telas dedicados previstos, perfis nomeados de sensibilidade, alertas alternativos diretos aos contatos pela internet, provisionamento SMS pelo painel, SMS VINGANCA, retry SMS, PDF direto e captura de evidências por câmera/microfone. JSON real está implementado; Android exporta até 10.000 eventos. Estado persiste, efeitos/serviço não sobrevivem garantidamente a encerramento. Volumes anteriores são cifrados e restaurados ao parar normalmente ou reabrir o app após crash; não há ação enquanto morto.
 
 Próxima etapa depende de conectar/autorizar POCO, disponibilizar ESP32/montagem e escolher host/HTTPS/credenciais. Os vinte cenários e a matriz de background continuam necessitando validação física. Não depender do sistema antes desses ensaios.
+
+## Conexão física — 02/12/2026
+ADB autorizado confirmou modelo 2511FPC34G, Android16/API36, HyperOS OS3.0, Verified Boot green, bootloader bloqueado e SELinux Enforcing. Instalação do APK pessoal recusada: INSTALL_FAILED_USER_RESTRICTED (Install canceled by user). App não instalado; nenhuma permissão concedida ou função antifurto acionada. Necessário proprietário permitir instalação USB/confirmar aviso no telefone. Corrigida inicialização dos caminhos padrão do script Android.ps1 no Windows PowerShell5.1.
+
