@@ -39,3 +39,5 @@ Comandos remotos distinguem pendente, recebido, executado, falha e expirado. Nã
 Limites atuais: CDM/OTA/PDF direto e alertas por internet a contatos pendentes; retomada do serviço é manual; simulação pura de estados/canais não substitui ensaio físico. Contatos web e SMS Android são independentes. O mapa externo é opcional e compartilha a leitura com OSM somente ao carregar. Chave de assinatura pessoal e credencial DPAPI ficam em `%LOCALAPPDATA%\Sentinela\signing`, fora do Git.
 
 Não publique tokens, chaves BLE/SMS, banco pessoal, localização ou relatórios sem revisão. Para continuação, leia primeiro `AGENTS.md` e `docs/PROGRESS.md`. Mudanças em [CHANGELOG.md](CHANGELOG.md).
+
+Backup criptografado da assinatura e instrucoes de recuperacao em [recovery/README.md](recovery/README.md). Exige a senha de recuperacao guardada separadamente pelo proprietario.

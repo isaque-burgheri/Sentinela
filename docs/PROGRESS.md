@@ -89,3 +89,7 @@ SMS simples: build debug/release e lint aprovados, 30 testes Android aprovados (
 A pedido do proprietário, a interface atual oculta configuração/armamento do ESP32 e não solicita Bluetooth. Serviço usa BLE somente se bleEnabled estiver explicitamente habilitado (padrão false); modo atual opera por comandos locais/SMS/web, sem detecção automática de afastamento. A captura enviada mostra mudança para Chat RCS após primeiro STATUS: mensagens RCS não geram SMS_RECEIVED e não são comandos SMS do app. O contato deve escolher enviar como SMS/MMS nesta conversa. Não é necessário alterar maiúsculas/minúsculas ou recadastrar contato. Não foi constatado defeito de repetição por esse indício; confirmar novos envios SMS reais.
 
 Atualização modo celular: build debug/release, 30 testes Android e lint aprovados. APK pessoal instalado por adb install -r com Success, cadastro preservado e app reaberto. Teste SMS/MMS repetido pelo contato ainda pendente.
+
+## Backup recuperavel da assinatura — 03/12/2026
+
+Criado recovery/signing-backup.enc com AES-256-GCM e Scrypt, senha escolhida pelo proprietario em janela local. Contem chave e senha de assinatura cifradas; nao depende do DPAPI antigo para recuperar. Restauracao real conferida em memoria contra chave/senha originais antes da gravacao; testes de senha incorreta/adulteracao aprovados. Restauracao completa em outro Windows ainda nao ensaiada. Senha de recuperacao nao foi registrada no chat, Git ou arquivos. Instrucoes em recovery/README.md; guardar senha separadamente do PC/repositorio.
