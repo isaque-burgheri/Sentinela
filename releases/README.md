@@ -14,3 +14,5 @@ Chave e senha DPAPI ficam fora do Git em `%LOCALAPPDATA%\Sentinela\signing\`. Fa
 Debug e pessoal não se atualizam entre si por adb install -r: certificados diferentes. Não desinstalar automaticamente; desinstalação apaga banco, chaves e configurações. Exporte evidências e reprovisione os canais se decidir trocar. Atualizações pessoais precisam da mesma chave preservada.
 
 Binários locais são ignorados pelo Git; fontes, build e checksums são versionados. Leia os manuais e `docs/IMPLEMENTATION_STATUS.md` antes de instalar.
+
+`SENTINELA-0.1.0-experimental.zip` reúne fontes versionadas, APKs, firmware, manuais e validation.json, sem ferramentas instaladas, caches ou segredos. Para regenerar após build/testes: `python scripts/package_release.py`. O empacotador verifica testes Android existentes, executa os testes backend e verifica o ZIP; checksum externo em SHA256SUMS-package.txt.
