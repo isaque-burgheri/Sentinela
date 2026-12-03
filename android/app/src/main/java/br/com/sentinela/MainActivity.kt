@@ -79,7 +79,7 @@ class MainActivity: FragmentActivity() {
     private fun refresh() { Engine.worker.execute {
         try {
             val r=Repository.get(this);val saved=r.dao.state();val battery=getSystemService(BatteryManager::class.java).getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
-            val summary="Estado: ${saved?.state ?: "DESARMADO"}\nMonitoramento: ${if(ProtectionService.active) "ativo" else "parado"}\nESP32: ${r.vault.get("ble.status","Não configurado")}\nBateria ESP32: ${r.vault.get("ble.battery","Sem leitura")}\nBateria celular: $battery%\nÚltima sincronização: ${r.vault.get("sync.last").toLongOrNull()?.let { java.util.Date(it) } ?: "Nunca"}\nÚltimo teste: ${r.vault.get("last.test","Não realizado")}"
+            val summary="Estado: ${saved?.state ?: "DESARMADO"}\nMonitoramento: ${if(ProtectionService.active) "ativo" else "parado"}\nModo: celular e comandos SMS\nBateria celular: $battery%\nÚltima sincronização: ${r.vault.get("sync.last").toLongOrNull()?.let { java.util.Date(it) } ?: "Nunca"}\nÚltimo teste: ${r.vault.get("last.test","Não realizado")}"
             val logs=r.dao.records().joinToString("\n\n") { "${java.util.Date(it.at)} • ${it.kind}\n${r.vault.open(it.encrypted)}" }
             runOnUiThread { status.value=summary;history.value=logs }
         } catch(e: Exception) { runOnUiThread { status.value="Falha: ${e.javaClass.simpleName}" } }
@@ -90,9 +90,9 @@ class MainActivity: FragmentActivity() {
     } }
     @Composable private fun home() {
         Text(status.value)
-        Button(onClick={ permissionLauncher.launch(arrayOf(Manifest.permission.BLUETOOTH_CONNECT,Manifest.permission.BLUETOOTH_SCAN,Manifest.permission.POST_NOTIFICATIONS)) }) { Text("1. Autorizar Bluetooth e notificações") }
+        Button(onClick={ if(Build.VERSION.SDK_INT>=33) permissionLauncher.launch(arrayOf(Manifest.permission.POST_NOTIFICATIONS)) }) { Text("Autorizar notificacoes") }
+        Text("Modo celular: comandos por SMS/MMS. RCS nao e SMS e nao chega ao SENTINELA. Sem deteccao automatica de afastamento.")
         Button(onClick={authenticate { runCatching { startForegroundService(Intent(this,ProtectionService::class.java)) }.onFailure { status.value=it.message ?: "Falha" } }}) { Text("2. Iniciar monitoramento") }
-        Button(onClick={authenticate { Engine.worker.execute { if(!ProtectionService.active || !ProtectionService.bleAuthenticated) runOnUiThread { status.value="Conecte o ESP32 autenticado antes de armar" } else execute(Command.ARMAR) } }}) { Text("3. Armar proteção") }
         Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick={authenticate { execute(Command.DESARMAR) }}) {Text("Desarmar")}
             OutlinedButton(onClick={authenticate { execute(Command.CANCELAR) }}) {Text("Cancelar contagem")}
@@ -111,11 +111,8 @@ class MainActivity: FragmentActivity() {
         runOnUiThread { settings.value=map };refresh()
     } }
     @Composable private fun configuration() {
-        Text("BLE: endereço localiza o acessório; a chave autentica. Provisione a mesma chave de 64 hex por USB e aqui. Não use chaves de exemplo.")
         val edits=remember(settings.value) { mutableStateMapOf<String,String>().apply {putAll(settings.value)} }
-        Button(onClick={scanBle()}) {Text("Buscar ESP32 provisionado por 15s")}
-        scanResults.value.forEach {address->TextButton(onClick={edits["bleAddress"]=address;stopScan()}) {Text("Selecionar $address (autenticação pela chave)")} }
-        listOf("bleAddress" to "Endereço BLE (AA:BB:CC:DD:EE:FF)","bleKey" to "Chave BLE (64 hex)","endpoint" to "Backend HTTPS", "deviceToken" to "Token do dispositivo", "countdown" to "Contagem (10–300s)","grace" to "Tolerância após timeout (5–120s)","alarmSeconds" to "Duração alarme (5–300s)","locationSeconds" to "Intervalo localização (30–3600s)","sim" to "ID assinatura SIM (-1 padrão)","voice" to "Mensagem de voz","singleGesture" to "Um clique (comando)","doubleGesture" to "Dois cliques (comando)","holdGesture" to "Pressão longa (comando)","holdMs" to "Pressão longa (1000–10000 ms)","doubleMs" to "Janela duplo clique (200–1000 ms)","smsParts" to "Limite segmentos por SMS (1–10)","smsDaily" to "Limite diário de segmentos (1–200)").forEach { (key,label) ->
+        listOf("bleAddress" to "Endereço BLE (AA:BB:CC:DD:EE:FF)","bleKey" to "Chave BLE (64 hex)","endpoint" to "Backend HTTPS", "deviceToken" to "Token do dispositivo", "countdown" to "Contagem (10–300s)","grace" to "Tolerância após timeout (5–120s)","alarmSeconds" to "Duração alarme (5–300s)","locationSeconds" to "Intervalo localização (30–3600s)","sim" to "ID assinatura SIM (-1 padrão)","voice" to "Mensagem de voz","singleGesture" to "Um clique (comando)","doubleGesture" to "Dois cliques (comando)","holdGesture" to "Pressão longa (comando)","holdMs" to "Pressão longa (1000–10000 ms)","doubleMs" to "Janela duplo clique (200–1000 ms)","smsParts" to "Limite segmentos por SMS (1–10)","smsDaily" to "Limite diário de segmentos (1–200)").filterNot {it.first in setOf("bleAddress","bleKey","singleGesture","doubleGesture","holdGesture","holdMs","doubleMs","grace","countdown")}.forEach { (key,label) ->
             OutlinedTextField(edits[key] ?: "",{edits[key]=it},label={Text(label)},modifier=Modifier.fillMaxWidth(),visualTransformation=if(key in setOf("bleKey","deviceToken")) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None)
         }
         listOf("autoAlarm" to "Escândalo automático (avalie risco de violência)","flash" to "Piscar lanterna uma vez a cada 2 segundos").forEach { (key,label) -> var checked by remember(settings.value) {mutableStateOf(edits[key]=="true")}; Row { Checkbox(checked,{checked=it;edits[key]=it.toString()});Text(label) } }
@@ -160,7 +157,7 @@ class MainActivity: FragmentActivity() {
     }
     @Composable private fun permissions() {
         Text("Permissões reais dependem do Android/HyperOS. SMS pode exigir allowlist do instalador. Não há root nem sobrevivência garantida após force-stop.")
-        listOf(Manifest.permission.BLUETOOTH_CONNECT,Manifest.permission.BLUETOOTH_SCAN,Manifest.permission.POST_NOTIFICATIONS,Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_BACKGROUND_LOCATION,Manifest.permission.SEND_SMS,Manifest.permission.RECEIVE_SMS,Manifest.permission.CAMERA).forEach { p -> Text("${p.substringAfterLast('.')}: ${if(checkSelfPermission(p)==PackageManager.PERMISSION_GRANTED) "autorizada" else "pendente"}") }
+        listOf(Manifest.permission.POST_NOTIFICATIONS,Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_BACKGROUND_LOCATION,Manifest.permission.SEND_SMS,Manifest.permission.RECEIVE_SMS,Manifest.permission.CAMERA).forEach { p -> Text("${p.substringAfterLast('.')}: ${if(checkSelfPermission(p)==PackageManager.PERMISSION_GRANTED) "autorizada" else "pendente"}") }
         Button(onClick={permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION))}) {Text("Localização durante uso")}
         Button(onClick={permissionLauncher.launch(arrayOf(Manifest.permission.SEND_SMS,Manifest.permission.RECEIVE_SMS,Manifest.permission.CAMERA))}) {Text("SMS e lanterna")}
         Button(onClick={startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,android.net.Uri.parse("package:$packageName")))}) {Text("Ajustes: localização sempre / bateria / autoinício")}

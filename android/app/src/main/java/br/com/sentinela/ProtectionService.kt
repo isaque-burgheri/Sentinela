@@ -20,12 +20,14 @@ class ProtectionService: Service() {
         super.onCreate()
         channels(this)
         try {
-            check(checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)==PackageManager.PERMISSION_GRANTED) { "Autorize Bluetooth antes de iniciar" }
-            var types=ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE or ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+            val useBle=Repository.get(this).vault.config("bleEnabled","false")=="true"
+            if(useBle) check(checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)==PackageManager.PERMISSION_GRANTED) { "Autorize Bluetooth antes de iniciar" }
+            var types=ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+            if(useBle) types=types or ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
             if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED) types=types or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
             startForeground(1,notification(this,"Proteção ativa • toque para abrir"),types)
             active=true
-            ble=BleLink(this)
+            if(useBle) ble=BleLink(this)
             val sync=RemoteSync(this)
             job=java.util.concurrent.Executors.newSingleThreadScheduledExecutor()
             networkJob=java.util.concurrent.Executors.newSingleThreadScheduledExecutor()

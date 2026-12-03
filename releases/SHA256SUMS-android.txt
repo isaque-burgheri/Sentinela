@@ -1,2 +1,2 @@
-ca7e2029d11ad48da25a7a99a71fe59c6acbe17871855dc4350e38234efc8f3e  sentinela-0.1.0-debug.apk
-6601f9d6c432e2737a697bb4c086632199f2326d3a9e91f39e448b6707e24fa3  sentinela-0.1.0-personal.apk
+3663ac56756f264c77e81d7bbde9ddffd20f131bdfdbfd27186c36b25fee6ee5  sentinela-0.1.0-debug.apk
+0d761f4a38d042c212df5ef2804bf9dd19c5b08e0e21c8a2142b847e222d4140  sentinela-0.1.0-personal.apk
