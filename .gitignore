@@ -1,0 +1,42 @@
+# Android/Gradle
+.gradle/
+**/build/
+android/local.properties
+.idea/
+*.iml
+.kotlin/
+# PlatformIO
+**/.pio/
+.vscode/
+# Python/Node
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+# Segredos e dados pessoais
+.local/
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3-shm
+*.sqlite3-wal
+*.log
+# Artefatos locais; releases selecionadas podem ser adicionadas explicitamente
+*.apk
+*.aab
+*.bin
+*.elf
+*.map
+# Sistema
+Thumbs.db
+.DS_Store
