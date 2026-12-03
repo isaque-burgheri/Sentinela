@@ -1,0 +1,36 @@
+{
+  "warning": "PUBLIC TEST KEY ONLY - NEVER PROVISION",
+  "test_key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "server_nonce": "00112233445566778899aabbccddeeff",
+  "client_nonce": "ffeeddccbbaa99887766554433221100",
+  "frames": [
+    {
+      "body": "HELLO|00112233445566778899aabbccddeeff",
+      "frame": "HELLO|00112233445566778899aabbccddeeff|a3b45534d3a718fa909c79751899903504166250f95ee3f7e4ed8ed1cdfadc3f"
+    },
+    {
+      "body": "AUTH|00112233445566778899aabbccddeeff|ffeeddccbbaa99887766554433221100",
+      "frame": "AUTH|00112233445566778899aabbccddeeff|ffeeddccbbaa99887766554433221100|f682c1be8364a9e6afd2af99df408d56d4a62b50adb952242f7b1dff0cee1e9c"
+    },
+    {
+      "body": "READY|00112233445566778899aabbccddeeff.ffeeddccbbaa99887766554433221100",
+      "frame": "READY|00112233445566778899aabbccddeeff.ffeeddccbbaa99887766554433221100|2a267fc0443f53666417f46414dc2cc90aa25c3330cc788a13f14f09b59512b9"
+    },
+    {
+      "body": "F|00112233445566778899aabbccddeeff.ffeeddccbbaa99887766554433221100|1|HB",
+      "frame": "F|00112233445566778899aabbccddeeff.ffeeddccbbaa99887766554433221100|1|HB|6e88aba88483dffe5c8acf3241adc3e7e2fbf5c035d15d2b234877ab485a98e7"
+    },
+    {
+      "body": "F|00112233445566778899aabbccddeeff.ffeeddccbbaa99887766554433221100|2|BLOQUEAR",
+      "frame": "F|00112233445566778899aabbccddeeff.ffeeddccbbaa99887766554433221100|2|BLOQUEAR|98eecdbdac2170dbfe4757056a86d5cd8e66b78e9b0bf8bebaeec64bcd123d06"
+    },
+    {
+      "body": "C|00112233445566778899aabbccddeeff.ffeeddccbbaa99887766554433221100|1|HB",
+      "frame": "C|00112233445566778899aabbccddeeff.ffeeddccbbaa99887766554433221100|1|HB|0ac5bd22d8d2ceb5ff2ce895ed763d82c8050d8c09cdc36c2069de998403ee3a"
+    },
+    {
+      "body": "C|00112233445566778899aabbccddeeff.ffeeddccbbaa99887766554433221100|2|ACK:2:EXECUTED",
+      "frame": "C|00112233445566778899aabbccddeeff.ffeeddccbbaa99887766554433221100|2|ACK:2:EXECUTED|a6cb77fa975fab1796f2a93fb1c0561133e4291841509fe82c6a53880a547e42"
+    }
+  ]
+}
