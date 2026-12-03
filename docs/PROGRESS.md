@@ -74,3 +74,6 @@ ADB autorizado confirmou modelo 2511FPC34G, Android16/API36, HyperOS OS3.0, Veri
 
 Instalação repetida a pedido do proprietário: APK pessoal instalado via ADB com Success. Aplicativo aberto para configuração manual; funções de bloqueio, SMS, sirene e BLE ainda não validadas.
 
+
+Configuração inicial via ADB: localização aproximada/precisa concedidas e verificadas; Bluetooth scan/connect e notificações já estavam autorizados, preservados. Diário reversível em .local/adb-permissions.json (não versionado). SMS, câmera e localização em segundo plano ainda não autorizados. Bloqueio/áudio/SMS/BLE físicos ainda não ensaiados.
+
